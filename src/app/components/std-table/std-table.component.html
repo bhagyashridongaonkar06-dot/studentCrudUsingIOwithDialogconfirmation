@@ -1,0 +1,37 @@
+<div class="card">
+<h2 class="bg-info text-center m-0">Student Info</h2>
+
+    <div class="card-body mt-0">
+        <table class="table table-bordered table-hover">
+            <thead class="text-center bg-secondary p-1">
+                <tr>
+                    <th>SrNo</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Contact</th>
+                    <th>Status</th>
+                    <th>Edit</th>
+                    <th>Remove</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let std of studentsArr let i = index, trackBy : trackStdById">
+                    <td>{{i + 1}}</td>
+                    <td>{{std.fname}} {{std.lname}}</td>
+                    <td>{{std.email}}</td>
+                    <td>{{std.contact}}</td>
+                    <td class=""><input type="checkbox" (click)="onCheckChange(std)" [checked]="std.isActive === 'Active'" class="p-1 mr-1 mt-1"> <span class="badge text-dark p-1" [ngClass]="{
+                        'badge-success' : std.isActive === 'Active',
+                        'badge-danger' : std.isActive === 'Inactive'
+                    }">{{std.isActive}}</span></td>
+                    <td><button 
+                        (click)="onStdEdit(std)"
+                        mat-raised-button class="text-center" color="accent">Edit</button></td>
+                    <td><button 
+                        (click)="onStdRemove(std.stdId)" [disabled]="btnDisable === std.stdId"
+                        mat-raised-button class="text-center" color="primary">Remove</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

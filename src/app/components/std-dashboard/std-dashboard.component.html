@@ -1,0 +1,13 @@
+<h2 class="bg-warning text-center">Student Crud Input Output(IO)</h2>
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 offset-3">
+            <app-std-form (emitNewStd)="onAddStd($event)" (emitUpdateStd)="onUpdateStd($event)" [getEditStd]="sendEditStd"></app-std-form>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-10 offset-1" >
+            <app-std-table [studentsArr]="stdsArr" (emitRemoveStd)="onRemoveStd($event)" [btnDisable]="disableremoveBtn" (emitEditStd)="onEditStd($event)"></app-std-table>
+        </div>
+    </div>
+</div>

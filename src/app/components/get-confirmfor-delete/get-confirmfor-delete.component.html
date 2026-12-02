@@ -1,0 +1,6 @@
+<p class="text-center">{{removeMsg || "Are you sure? you want to remove this student"}}</p>
+
+<div class="d-flex justify-content-between">
+    <button mat-raised-button color="accent" (click)="onclose(true)">Yes</button>
+    <button mat-raised-button color="warn" (click)="onclose(false)">No</button>
+</div>
